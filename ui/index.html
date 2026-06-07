@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MPI Life Results Dashboard</title>
+    <link rel="stylesheet" href="/ui/styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Conway Game of Life</p>
+        <h1>MPI Results Dashboard</h1>
+      </div>
+      <button id="refreshButton" type="button" title="Reload result files">Refresh</button>
+    </header>
+
+    <main class="layout">
+      <section class="panel validation-panel" aria-labelledby="validation-title">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Correctness</p>
+            <h2 id="validation-title">Serial vs MPI Checks</h2>
+          </div>
+          <span id="validationSummary" class="status neutral">Loading</span>
+        </div>
+        <div id="validationList" class="check-list"></div>
+      </section>
+
+      <section class="panel preview-panel" aria-labelledby="preview-title">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Final State</p>
+            <h2 id="preview-title">PGM Preview</h2>
+          </div>
+          <select id="previewSelect" aria-label="Choose PGM output"></select>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="pgmCanvas" width="640" height="360"></canvas>
+        </div>
+        <p id="previewMeta" class="meta"></p>
+      </section>
+
+      <section class="panel compare-panel" aria-labelledby="manual-title">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Manual Check</p>
+            <h2 id="manual-title">Compare Two PGM Files</h2>
+          </div>
+          <span id="manualStatus" class="status neutral">Waiting</span>
+        </div>
+        <div class="file-row">
+          <label>
+            Serial PGM
+            <input id="serialFileInput" type="file" accept=".pgm,image/x-portable-graymap">
+          </label>
+          <label>
+            MPI PGM
+            <input id="mpiFileInput" type="file" accept=".pgm,image/x-portable-graymap">
+          </label>
+        </div>
+      </section>
+
+      <section class="panel csv-panel" aria-labelledby="strong-title">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Performance</p>
+            <h2 id="strong-title">Strong Scaling</h2>
+          </div>
+          <span id="strongStatus" class="status neutral">Loading</span>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="strongChart" width="720" height="300"></canvas>
+        </div>
+        <div id="strongTable" class="table-wrap"></div>
+      </section>
+
+      <section class="panel csv-panel" aria-labelledby="weak-title">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Performance</p>
+            <h2 id="weak-title">Weak Scaling</h2>
+          </div>
+          <span id="weakStatus" class="status neutral">Loading</span>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="weakChart" width="720" height="300"></canvas>
+        </div>
+        <div id="weakTable" class="table-wrap"></div>
+      </section>
+    </main>
+
+    <script src="/ui/app.js"></script>
+  </body>
+</html>
